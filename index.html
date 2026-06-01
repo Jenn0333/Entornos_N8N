@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Registro</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <form id="leadForm">
+      <input type="text" id="nombre" placeholder="Nombre" required />
+      <input type="email" id="email" placeholder="Email" required />
+      <input type="text" id="empresa" placeholder="Empresa" />
+      <button type="submit">Registrar</button>
+    </form>
+
+    <script>
+      function crearEstrellas() {
+        const cantidad = 50; // 50 estrellas reales en pantalla
+        const body = document.body;
+
+        const anchoPantalla = window.innerWidth;
+        const altoPantalla = window.innerHeight;
+
+        for (let i = 0; i < cantidad; i++) {
+          const estrella = document.createElement("div");
+          estrella.classList.add("star");
+
+          /* Tamaño óptimo para que se noten las 4 puntas definidamente */
+          const size = Math.floor(Math.random() * 9) + 8; // Tamaños de 8px a 16px
+          estrella.style.width = size + "px";
+          estrella.style.height = size + "px";
+
+          // Posición aleatoria por la pantalla
+          const coordenadaX = Math.floor(Math.random() * anchoPantalla);
+          const coordenadaY = Math.floor(Math.random() * altoPantalla);
+          estrella.style.left = coordenadaX + "px";
+          estrella.style.top = coordenadaY + "px";
+
+          // Desfase de la animación para que lleven ritmos diferentes
+          const retraso = (Math.random() * 4).toFixed(2);
+          estrella.style.animationDelay = retraso + "s";
+
+          body.appendChild(estrella);
+        }
+      }
+
+      // Se ejecuta cuando la página esté completamente lista
+      window.onload = crearEstrellas;
+
+      // Tu lógica de envío del Formulario
+      document.getElementById("leadForm").onsubmit = async (e) => {
+        e.preventDefault();
+        const params = new URLSearchParams({
+          nombre: document.getElementById("nombre").value,
+          email: document.getElementById("email").value,
+          empresa: document.getElementById("empresa").value,
+        });
+
+        const response = await fetch(
+          `http://127.0.0.1:8000/nuevo-lead/?${params}`,
+          {
+            method: "POST",
+          },
+        );
+
+        if (response.ok) alert("¡Lead enviado!");
+        else alert("Error");
+      };
+    </script>
+  </body>
+</html>

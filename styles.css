@@ -1,0 +1,111 @@
+/* Centrar el formulario en la pantalla y dar un fondo azul pastel */
+body {
+  font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: #dbeafe; /* Azul pastel */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Contenedor del Formulario */
+#leadForm {
+  background-color: #ffffff;
+  padding: 35px;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(150, 170, 200, 0.25);
+  width: 100%;
+  max-width: 360px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  box-sizing: border-box;
+  z-index: 10; /* Queda por encima de las estrellas */
+}
+
+/* Estilo de los inputs */
+#leadForm input {
+  width: 100%;
+  padding: 14px 16px;
+  border: 2px solid #e2e8f0;
+  border-radius: 10px;
+  font-size: 15px;
+  color: #475569;
+  background-color: #f8fafc;
+  box-sizing: border-box;
+  transition: all 0.3s ease;
+}
+
+#leadForm input::placeholder {
+  color: #94a3b8;
+}
+
+#leadForm input:focus {
+  outline: none;
+  border-color: #93c5fd;
+  background-color: #ffffff;
+  box-shadow: 0 0 0 4px rgba(147, 197, 253, 0.4);
+}
+
+/* Estilo del Botón (Azul Pastel) */
+#leadForm button {
+  width: 100%;
+  padding: 14px;
+  background-color: #bfdbfe;
+  border: none;
+  border-radius: 10px;
+  color: #1e3a8a;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 0.3s ease,
+    transform 0.1s ease;
+  margin-top: 5px;
+}
+
+#leadForm button:hover {
+  background-color: #93c5fd;
+}
+
+#leadForm button:active {
+  transform: scale(0.98);
+}
+
+/* --- NUEVAS ESTRELLAS DE 4 PUNTAS DE VERDAD --- */
+.star {
+  position: absolute;
+  background-color: #fff9db; /* Amarillo pastel muy suave para que brillen más */
+  pointer-events: none;
+  z-index: 1;
+
+  /* Molde de estrella de 4 puntas usando vectores CSS */
+  clip-path: polygon(
+    50% 0%,
+    61% 35%,
+    100% 50%,
+    61% 65%,
+    50% 100%,
+    39% 65%,
+    0% 50%,
+    39% 35%
+  );
+
+  /* Animación que combina parpadeo y un sutil giro */
+  animation: starTwinkle 4s ease-in-out infinite;
+}
+
+@keyframes starTwinkle {
+  0%,
+  100% {
+    opacity: 0.1;
+    transform: scale(0.4) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2) rotate(15deg); /* Crece y gira un poco */
+  }
+}
